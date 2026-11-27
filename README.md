@@ -1,5 +1,13 @@
 # AtmoGraph — Supply Chain Ripple Effect Predictor
 
+## Current milestone — Week 2
+
+The dashboard monitors English disruption news, matches named facilities and shows downstream exposure. The original eight-node fixture and the Week 1 API remain available. The monitoring graph adds Rotterdam and a synthetic demonstration lane. The current source, exact startup commands, review script, measured performance, test results and file inventory are in the [Week 2 progress report](docs/week-2.md).
+
+The setup below records the Week 1 baseline. For Week 2, seed with a schema-capable account and run the monitoring backend with a write-capable application account. The dashboard now reads `/api/graph`. Default sample mode persists news under ignored `backend/.local/`.
+
+## Week 1 baseline
+
 AtmoGraph’s Week 1 milestone is a supply chain you can trace from a supplier to a market. The sample describes eight fictional electronics facilities across six countries, with nine directed shipping lanes. Each lane has a fixed baseline transit time in days. Later milestones can use these relationships to investigate how a disruption might travel downstream.
 
 ## 1. Run the local baseline

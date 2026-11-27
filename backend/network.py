@@ -1,18 +1,24 @@
 """Week 1 graph contract and synthetic reference data."""
 
+import json
 from pathlib import Path
 from typing import Literal, Self
 
 from pydantic import BaseModel, Field, model_validator
 
 
-class Facility(BaseModel):
+class FacilityIdentity(BaseModel):
     id: str
     name: str
-    kind: Literal["Supplier", "Factory", "Hub", "Market"]
+    kind: Literal["Supplier", "Factory", "Hub", "Market", "Port"]
     city: str
     country: str
     activity: str
+
+
+class Facility(FacilityIdentity):
+    industry: str = 'Electronics'
+    aliases: list[str] = Field(default_factory=list)
 
 
 class Lane(BaseModel):
@@ -41,3 +47,9 @@ class Network(BaseModel):
 def load_sample() -> Network:
     path = Path(__file__).parent / "data" / "network.json"
     return Network.model_validate_json(path.read_bytes())
+
+
+def demo_network() -> Network:
+    baseline = load_sample().model_dump()
+    extra = json.loads(Path(__file__).with_name('data').joinpath('port_demo.json').read_bytes())
+    return Network(**{key: baseline[key] + extra[key] for key in baseline})

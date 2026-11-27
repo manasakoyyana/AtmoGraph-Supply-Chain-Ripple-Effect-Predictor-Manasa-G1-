@@ -9,3 +9,6 @@ dist/
 Neo4j-*.txt
 credentials*.txt
 *.log
+backend/.local/
+*.sqlite3*
+test-results/
